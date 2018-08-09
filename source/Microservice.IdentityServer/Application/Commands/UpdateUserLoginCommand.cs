@@ -1,15 +1,19 @@
-﻿using Microservice.Core.Models;
+﻿using Microservice.Core;
 
 namespace Microservice.IdentityServer.Application.Commands
 {
-    public class UpdateUserLoginCommand : Command
+    public class UpdateUserLoginCommand : ValidationDecoratorCommand
     {
-        private readonly string _email;
-        public string Email => _email;
+        public string Email { get; }
 
-        public UpdateUserLoginCommand(string email)
+        public UpdateUserLoginCommand(string email) : base(new EmailValidatorCommand(email))
         {
-            this._email = email;
+            this.Email = email;
+        }
+
+        public override bool SelfValidate()
+        {
+            return true;
         }
     }
 }
