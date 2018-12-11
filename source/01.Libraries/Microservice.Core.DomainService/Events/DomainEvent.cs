@@ -3,7 +3,7 @@ using System;
 
 namespace Microservice.Core.DomainService.Events
 {
-    public class DomainEvent : IDomainEvent
+    public class DomainEvent : IEvent
     {
         public DomainEvent()
         {
@@ -11,5 +11,6 @@ namespace Microservice.Core.DomainService.Events
         }
 
         public Guid AggregateRootId { get; }
+        public int Version { get; set; }
     }
 }
